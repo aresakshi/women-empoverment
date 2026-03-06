@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHE RISES | Empowering Women. Changing the World.</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Colors derived from typical empowerment themes and screenshot hints */
+            --primary-color: #4a148c; /* Deep Purple */
+            --secondary-color: #d81b60; /* Vibrant Pink (seen in SS 448 buttons) */
+            --accent-color: #fdd835; /* Gold/Yellow */
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Navigation (Fixed Top) --- */
+        .navbar {
+            padding: 1.2rem 0;
+            transition: all 0.4s ease;
+            background: rgba(0, 0, 0, 0.2); /* Transparent initially */
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-light) !important;
+            letter-spacing: 2px;
+        }
+
+        .navbar.scrolled .navbar-brand {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-light) !important;
+            text-transform: uppercase;
+            margin-left: 15px;
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-link {
+            color: var(--text-dark) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section (Video Background) --- */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        /* Video Background Styling */
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        /* Overlay to ensure text readability over video */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 10, 50, 0.6); /* Dark purple tint */
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            line-height: 1.6;
+            animation: fadeInUp 1.2s ease-out 0.3s backwards;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 1.2s ease-out 0.6s backwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-custom {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            border: 2px solid transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-primary-custom {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            background: transparent;
+            border-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-outline-custom {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .sub-stat-hero {
+            margin-top: 4rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            animation: fadeIn 1.5s ease-out 1s backwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- About / Why It Matters (SS 448) --- */
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .about-text-box h2 {
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: #f3e5f5;
+            padding: 2rem;
+            border-left: 5px solid var(--secondary-color);
+            margin-top: 2rem;
+        }
+
+        .highlight-box h3 {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .pill-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-3px);
+            background-color: #ad1457;
+            color: white;
+        }
+
+        /* --- Progress / Numbers (SS 447) --- */
+        .progress-section {
+            background-color: #fff;
+        }
+
+        .stat-card-custom {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+
+        .stat-num {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            line-height: 1;
+        }
+
+        .stat-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* --- Pillars (SS 449) - Uniform Sizing --- */
+        .pillars-section {
+            background: #fafafa;
+        }
+
+        .pillar-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%; /* Ensures cards are equal height in a row */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Fixed height for uniform images */
+        .pillar-img-top {
+            height: 250px; 
+            width: 100%;
+            object-fit: cover; /* Crops image to fit perfectly without distortion */
+        }
+
+        .pillar-body {
+            padding: 2rem;
+            flex-grow: 1; /* Pushes content to fill available space */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .pillar-icon {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Quote (SS 450) --- */
+        .quote-section {
+            background: url('https://img.freepik.com/free-photo/digital-art-8m-women-strike-movement_23-2151356194.jpg?semt=ais_rp_50_assets&w=740&q=80') center/cover fixed;
+            position: relative;
+            color: white;
+            padding: 6rem 0;
+        }
+
+        .quote-overlay {
+            background: rgba(74, 20, 140, 0.85); /* Purple tint */
+            width: 100%;
+            height: 100%;
+            padding: 3rem;
+        }
+
+        .quote-text-lg {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .quote-author {
+            margin-top: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+
+        /* --- Stories / Women (SS 451) - Square Images --- */
+        .woman-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .woman-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .woman-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 5px; /* Slight rounding for a modern square look. Set to 0 for hard square. */
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: none; /* Removed the border to emphasize the square shape */
+        }
+
+        .woman-role {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* --- Global Reach (SS 453) --- */
+        .global-section {
+            background: var(--primary-color);
+            /* Using the image you provided in the comment, but keeping the purple fallback */
+            background: url(https://t3.ftcdn.net/jpg/07/53/35/02/360_F_753350245_z7CdFbBvk1VaQddudCcVdojrwFCy8VmF.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Overlay for global section to ensure text readability */
+        .global-section::before {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(74, 20, 140, 0.7); /* Purple overlay */
+            z-index: 0;
+        }
+
+        .global-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .global-stat-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .gs-icon {
+            font-size: 3rem;
+            margin-right: 1.5rem;
+            color: var(--accent-color);
+            opacity: 0.8;
+        }
+
+        /* --- Join / CTA (SS 454) --- */
+        .join-section {
+            background-color: #f8f9fa;
+            position: relative;
+        }
+
+        .join-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .form-control-lg {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 15px;
+        }
+
+        .form-control-lg:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(216, 27, 96, 0.25);
+        }
+
+        /* --- Footer (SS 455) - Background Image --- */
+        footer {
+            /* The specific image URL you requested */
+            background: url('https://img.freepik.com/premium-photo/unity-strength-women-silhouettes-purplepink-wash_818261-31532.jpg?semt=ais_rp_progressive&w=740&q=80') center/cover no-repeat;
+            color: #fff; /* Changed text to white for better contrast */
+            padding-top: 4rem;
+            border-top: 5px solid var(--secondary-color);
+            position: relative;
+        }
+
+        /* Dark Overlay for Footer */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.56); /* Dark overlay to make text readable */
+            z-index: 0;
+        }
+
+        .footer-brand {
+            color: white;
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-link {
+            color: #ccc; /* Lighter grey for visibility on dark bg */
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .footer-heading {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Ensure container content is above overlay */
+        footer .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"> <i class="fa-solid fa-hand-fist"></i> SHE RISES</a>
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pillars">Pillars</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#join" style="color: var(--secondary-color) !important;">Join Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <header id="home" class="hero-section">
+        <!-- 1. Video Background (Using a placeholder video. Replace src with your local file) -->
+        <!-- poster is your original image -->
+        <video autoplay muted loop playsinline class="hero-video" poster="https://i0.wp.com/globalkashmir.net/wp-content/uploads/2024/11/Women-Empowerment_11zon.jpg">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-women-holding-each-others-hands-42784-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <!-- Dark Overlay -->
+        <div class="hero-overlay"></div>
+
+        <div class="container">
+            <p class="hero-text">Every woman deserves the right to education, health, safety, and opportunity. Together, we rise.</p>
+            
+            <div class="hero-buttons">
+                <a href="#join" class="btn btn-custom btn-primary-custom">Join the Movement</a>
+                <a href="#about" class="btn btn-custom btn-outline-custom">Learn More</a>
+            </div>
+
+            <div class="sub-stat-hero">
+                <p class="mb-0"><i class="fas fa-users me-2"></i> 50,000+ women already making a difference</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Why It Matters (SS 448) -->
+    <section id="about" class="section-padding">
+        <div class="container reveal">
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-4 mb-lg-0">
+                    <h5 class="text-secondary text-uppercase ls-2 mb-3">Our Mission</h5>
+                    <div class="about-text-box">
+                        <h2>Why It Matters</h2>
+                        <p>Empowering women is the most effective investment for social change. When we lift up women, we lift up communities.</p>
+                        <p>She Rises is a global movement dedicated to empowering women through education, economic freedom, health, leadership, and safety. We break down barriers and drive equality.</p>
+                        
+                        <div class="highlight-box">
+                            <h3>Together We Rise</h3>
+                            <p class="mb-0 text-muted">Global Women's Rights Equality Movement. Join us in reshaping the conversation and ensuring every woman's voice is heard.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <!-- Visual representation of the movement -->
+                    <img src="https://www.shutterstock.com/image-vector/group-silhouette-multicultural-women-empowerment-600nw-2575986091.jpg" alt="Women Supporting Each Other" class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+            
+            <div class="mt-5 text-center">
+                <a href="#" class="pill-btn"><i class="fas fa-graduation-cap me-2"></i>Education</a>
+                <a href="#" class="pill-btn"><i class="fas fa-balance-scale me-2"></i>Equality</a>
+                <a href="#" class="pill-btn"><i class="fas fa-heartbeat me-2"></i>Health</a>
+                <a href="#" class="pill-btn"><i class="fas fa-briefcase me-2"></i>Opportunity</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress We've Made Together (SS 447) -->
+    <section id="impact" class="section-padding bg-light">
+        <div class="container reveal">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold text-primary">The Numbers Tell The Story</h2>
+                <p class="lead text-muted">Progress We've Made Together</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card-custom h-100">
+                        <div class="stat-num counter" data-target="80">0</div>
+                        <div class="stat-desc fw-bold">Million+</div>
+                        <p class="text-muted mt-2">Women lifted out of poverty since 2000</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card-custom h-100">
+                        <div class="stat-num counter" data-target="132">0</div>
+                        <div class="stat-desc fw-bold">Countries</div>
+                        <p class="text-muted mt-2">With established gender equality laws</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card-custom h-100">
+                        <div class="stat-num counter" data-target="48">0</div>
+                        <div class="stat-desc fw-bold">Percent</div>
+                        <p class="text-muted mt-2">Increase in women's leadership roles</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card-custom h-100">
+                        <div class="stat-num counter" data-target="2">0</div>
+                        <div class="stat-desc fw-bold">Billion+</div>
+                        <p class="text-muted mt-2">Lives positively impacted globally</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars of Empowerment (SS 449) - Proper Divs/Sizes -->
+    <section id="pillars" class="section-padding pillars-section">
+        <div class="container reveal">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary">Pillars of Empowerment</h2>
+                <p class="text-muted max-w-600 mx-auto">Five foundational areas where change creates the biggest impact in women's lives worldwide.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="pillar-card">
+                        <!-- Added class pillar-img-top for uniform sizing -->
+                        <img src="https://i.pinimg.com/474x/bb/b9/82/bbb98276b247bfecde16158b99dc1084.jpg" class="pillar-img-top" alt="Education">
+                        <div class="pillar-body">
+                            <div class="pillar-icon"><i class="fas fa-book-open"></i></div>
+                            <h4>Education</h4>
+                            <p class="text-muted">Knowledge is power. We ensure girls have the opportunity to learn from primary school through higher education.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pillar-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeOU2qpRYIPDGbqINb5N42p1XKrZkSoAvPzQ&" class="pillar-img-top" alt="Economic Freedom">
+                        <div class="pillar-body">
+                            <div class="pillar-icon"><i class="fas fa-coins"></i></div>
+                            <h4>Economic Freedom</h4>
+                            <p class="text-muted">Financial independence unlocks potential. We support women entrepreneurs and fair wages.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pillar-card">
+                        <!-- Added class pillar-img-top for uniform sizing -->
+                        <img src="https://media.licdn.com/dms/image/v2/C5612AQGbVHx_W1XpMw/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1605094221947?e=2147483647&v=beta&t=SLO0PZU9KNYpyQVDbEiSr9vQF9QCSAID6-PDmIKRktY" class="pillar-img-top" alt="Health">
+                        <div class="pillar-body">
+                            <div class="pillar-icon"><i class="fas fa-heartbeat"></i></div>
+                            <h4>Health & Wellness</h4>
+                            <p class="text-muted">A healthy woman is a powerful force. We advocate for universal access to healthcare, mental health, and reproductive rights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section (SS 450) -->
+    <section class="quote-section">
+        <div class="quote-overlay">
+            <div class="container text-center">
+                <i class="fas fa-quote-left fa-2x mb-4 text-white-50"></i>
+                <p class="quote-text-lg">"We need women at all levels, including the top, to change the dynamic, reshape the conversation, to make sure women's voices are heard and heeded."</p>
+                <div class="quote-author">- Sheryl Sandberg</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extraordinary Women (SS 451) - Square Images -->
+    <section id="stories" class="section-padding">
+        <div class="container reveal">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary">Words of Wisdom & Action</h2>
+                <p class="lead">These extraordinary women prove that every barrier can be broken with determination, support, and opportunity.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Woman 1 -->
+                <div class="col-md-4">
+                    <div class="woman-card">
+                        <!-- Your original image, now styled as square -->
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXJ0Eom35WSmU_OWxZguoA7Kv6gjnQmR-Lqg&s" class="woman-img">
+                        <h4>Priya Sharma</h4>
+                        <span class="woman-role">Tech Entrepreneur</span>
+                        <p class="text-muted small">Breaking the glass ceiling in Silicon Valley and creating tech jobs for women in rural areas.</p>
+                    </div>
+                </div>
+                <!-- Woman 2 -->
+                <div class="col-md-4">
+                    <div class="woman-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMnI4H01zUfvqWteuy96xK92-YnjfARM6sBQ&s" class="woman-img">
+                        <h4>Dr. Amara Osei</h4>
+                        <span class="woman-role">Medical Researcher</span>
+                        <p class="text-muted small">Dedicated her life to eradicating preventable diseases in developing nations.</p>
+                    </div>
+                </div>
+                <!-- Woman 3 -->
+                <div class="col-md-4">
+                    <div class="woman-card">
+                        <img src="https://www.vitalvoices.org/wp-content/uploads/2024/09/Meena-Vaid-325x325.jpeg" class="woman-img">
+                        <h4>Sofia Martinez</h4>
+                        <span class="woman-role">Community Leader</span>
+                        <p class="text-muted small">Organizing local shelters and advocacy groups for domestic violence survivors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Reach (SS 453) -->
+    <section id="reach" class="section-padding global-section">
+        <div class="container reveal">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="fw-bold mb-3">Together We Are Stronger</h2>
+                    <p class="lead mb-5">Across continents... every single day. Our movement has no borders.</p>
+                    
+                    <div class="global-stat-box">
+                        <div class="gs-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0">4.2 Million</h3>
+                            <p class="mb-0 opacity-75">Women Educated</p>
+                        </div>
+                    </div>
+
+                    <div class="global-stat-box">
+                        <div class="gs-icon"><i class="fas fa-globe-africa"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0">85,000</h3>
+                            <p class="mb-0 opacity-75">Communities Reached</p>
+                        </div>
+                    </div>
+
+                    <div class="global-stat-box">
+                        <div class="gs-icon"><i class="fas fa-flag-checkered"></i></div>
+                        <div>
+                            <h3 class="fw-bold mb-0">132</h3>
+                            <p class="mb-0 opacity-75">Countries Active</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <!-- Visual Globe Representation -->
+                    <i class="fas fa-globe-americas" style="font-size: 20rem; opacity: 0.1; color: white;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section (SS 454) -->
+    <section id="join" class="section-padding join-section">
+        <div class="container reveal">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary">Be Part of the Change</h2>
+                <p class="text-muted">Contribute to women's lives everywhere by registering today.</p>
+                <p class="fw-bold text-secondary">50,000+ women already making a difference</p>
+            </div>
+            
+            <div class="join-card">
+                <form id="joinForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text" class="form-control form-control-lg" placeholder="She rises" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email Address</label>
+                            <input type="email" class="form-control form-control-lg" placeholder="sherises@example.com" required>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-custom btn-primary-custom w-50">Join Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Footer (SS 455) - Background Image Applied -->
+    <footer>
+        <div class="container pb-5">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <a href="#" class="footer-brand">SHE RISES</a>
+                    <p class="mb-4">A global movement dedicated to empowering women through education, economic freedom, health, leadership, and safety.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h6 class="footer-heading">Menu</h6>
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#pillars" class="footer-link">Pillars</a>
+                    <a href="#resources" class="footer-link">Resources</a>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h6 class="footer-heading">Focus Areas</h6>
+                    <a href="#" class="footer-link">Education</a>
+                    <a href="#" class="footer-link">Equality</a>
+                    <a href="#" class="footer-link">Health</a>
+                    <a href="#" class="footer-link">Safety</a>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="footer-heading">Newsletter</h6>
+                    <p class="small">Stay updated with our latest progress.</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Your Email" style="background: rgba(255,255,255,0.1); border-color: #555; color: white;">
+                        <button class="btn btn-secondary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+      <!--   <div class="bg-dark text-center py-3 border-top border-secondary" style="position: relative; z-index: 1;">
+            <small class="text-muted ">&copy; 2026 SHE RISES. All Rights Reserved.</small>
+        </div> -->
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container">
+        <div id="successToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas fa-check-circle me-2"></i> Welcome to the movement! You have joined SHE RISES.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS for Interactions -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Navbar Scroll Effect
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Scroll Reveal Animation (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. Number Counter Animation for Stats
+            const counters = document.querySelectorAll('.counter');
+            let hasCounted = false;
+
+            const countObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !hasCounted) {
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // ms
+                        const increment = target / (duration / 16); // 60fps
+                        
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.innerText = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCounter();
+                    });
+                    hasCounted = true;
+                }
+            }, { threshold: 0.5 });
+
+            const statsSection = document.getElementById('impact');
+            if(statsSection) countObserver.observe(statsSection);
+
+            // 4. Form Handling
+            const form = document.getElementById('joinForm');
+            const toastEl = document.getElementById('successToast');
+            const toast = new bootstrap.Toast(toastEl);
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Simulate processing
+                const btn = form.querySelector('button');
+                const originalText = btn.innerText;
+                btn.innerText = 'Joining...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    form.reset();
+                    toast.show();
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
